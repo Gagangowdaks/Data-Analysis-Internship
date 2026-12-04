@@ -1,0 +1,192 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261204201412
+Username: DESKTOP-LAN0JE3\Lenovo
+RunAs User: DESKTOP-LAN0JE3\Lenovo
+Configuration Name: 
+Machine: DESKTOP-LAN0JE3 (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 17760
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is .\week-06\day-04\evidence\api-test-results.txt
+PS C:\Users\Lenovo\Documents\Data-Analysis-Internship> $questions = @(
+    "Show monthly sales revenue",
+    "Show total revenue by region",
+    "Find total quantity sold by category",
+    "Calculate average sale value",
+    "Show discounted revenue by region",
+    "Find the category with the highest revenue",
+    "Count the total number of sales",
+    "Show average discount percentage by region",
+    "Show daily sales revenue",
+    "Show revenue by product category"
+)
+PS C:\Users\Lenovo\Documents\Data-Analysis-Internship> foreach ($q in $questions) {
+    Write-Host "`n========== $q ==========" -ForegroundColor Cyan
+    $body = @{ question = $q } | ConvertTo-Json
+    try {
+        $result = Invoke-RestMethod -Uri "http://127.0.0.1:8000/cia/sql-analyst" -Method Post -ContentType "application/json" -Body $body
+        Write-Host $result.sql
+        $result.rows | Format-Table -AutoSize
+    }
+    catch {
+        Write-Host "FAILED: $($_.Exception.Message)" -ForegroundColor Red
+    }
+}
+
+========== Show monthly sales revenue ==========
+SELECT strftime('%Y-%m', sale_date) AS sales_month,
+               SUM(qty * unit_price * (1 - COALESCE(discount_pct, 0) / 100.0)) AS revenue
+        FROM sales
+        GROUP BY sales_month
+        ORDER BY sales_month
+
+sales_month revenue
+----------- -------
+2026-09      6020.0
+2026-10      5435.0
+
+
+
+========== Show total revenue by region ==========
+SELECT region, SUM(qty * unit_price * (1 - COALESCE(discount_pct, 0) / 100.0)) AS total_revenue
+FROM sales
+GROUP BY region
+ORDER BY total_revenue DESC
+
+region total_revenue
+------ -------------
+North         3425.0
+South         3220.0
+West          2980.0
+East          1830.0
+
+
+
+========== Find total quantity sold by category ==========
+SELECT category, SUM(qty) AS total_quantity FROM sales GROUP BY category
+
+category    total_quantity
+--------    --------------
+Clothing                 8
+Electronics              4
+Grocery                 19
+
+
+
+========== Calculate average sale value ==========
+SELECT AVG(qty * unit_price * (1 - COALESCE(discount_pct, 0) / 100.0)) AS average_sale_value FROM sales
+
+average_sale_value
+------------------
+            1145.5
+
+
+
+========== Show discounted revenue by region ==========
+SELECT region,
+               SUM(qty * unit_price * (1 - COALESCE(discount_pct, 0) / 100.0)) AS discounted_revenue
+        FROM sales
+        GROUP BY region
+        ORDER BY discounted_revenue DESC
+
+region discounted_revenue
+------ ------------------
+North              3425.0
+South              3220.0
+West               2980.0
+East               1830.0
+
+
+
+========== Find the category with the highest revenue ==========
+SELECT category, SUM(qty * unit_price * (1 - COALESCE(discount_pct, 0) / 100.0)) AS total_revenue
+FROM sales
+GROUP BY category
+ORDER BY total_revenue DESC
+LIMIT 1
+
+category    total_revenue
+--------    -------------
+Electronics        5225.0
+
+
+
+========== Count the total number of sales ==========
+SELECT COUNT(*) AS total_sales FROM sales
+
+total_sales
+-----------
+         10
+
+
+
+========== Show average discount percentage by region ==========
+SELECT region, AVG(COALESCE(discount_pct, 0)) AS avg_discount_percentage FROM sales GROUP BY region
+
+region avg_discount_percentage
+------ -----------------------
+East                       2.5
+North             1.6666666667
+South                      5.0
+West                       7.5
+
+
+
+========== Show daily sales revenue ==========
+SELECT sale_date, SUM(qty * unit_price * (1 - COALESCE(discount_pct, 0) / 100.0)) AS revenue
+        FROM sales
+        GROUP BY sale_date
+        ORDER BY sale_date
+
+sale_date  revenue
+---------  -------
+2026-09-01  1900.0
+2026-09-02  1500.0
+2026-09-05   720.0
+2026-09-10  1900.0
+2026-10-01   500.0
+2026-10-03   600.0
+2026-10-05  1080.0
+2026-10-08  1425.0
+2026-10-10   500.0
+2026-10-12  1330.0
+
+
+
+========== Show revenue by product category ==========
+SELECT category, SUM(qty * unit_price * (1 - COALESCE(discount_pct, 0) / 100.0)) AS total_revenue FROM sales GROUP BY category
+
+category    total_revenue
+--------    -------------
+Clothing           4630.0
+Electronics        5225.0
+Grocery            1600.0
+
+
+PS C:\Users\Lenovo\Documents\Data-Analysis-Internship> Stop-TranscriptTest-Path .\week-06\day-04\evidence\api-test-results.txt
+Stop-TranscriptTest-Path : The term 'Stop-TranscriptTest-Path' is not recognized as the name of a cmdlet, function, 
+script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is 
+correct and try again.
+At line:1 char:1
++ Stop-TranscriptTest-Path .\week-06\day-04\evidence\api-test-results.t ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (Stop-TranscriptTest-Path:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+Stop-TranscriptTest-Path : The term 'Stop-TranscriptTest-Path' is not recognized as the name of a cmdlet, function,
+script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is
+correct and try again.
+At line:1 char:1
++ Stop-TranscriptTest-Path .\week-06\day-04\evidence\api-test-results.t ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (Stop-TranscriptTest-Path:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
