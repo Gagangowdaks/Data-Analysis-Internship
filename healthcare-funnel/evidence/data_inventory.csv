@@ -1,0 +1,4 @@
+dataset,rows,columns,missing_cells,duplicate_rows,duplicate_ids,column_names
+da_healthcare_appointments.csv,2000,15,0,0,0,"appointment_id, patient_id, specialty, department, booking_date, booking_hour, appointment_date, appointment_hour, reason, doctor_id, no_show, wait_time_mins, consultation_mins, insurance_type, patient_age_group"
+sunrise_patient_satisfaction.csv,600,13,163,0,0,"survey_id, hospital, department, survey_date, patient_type, doctor_rating, nurse_rating, cleanliness_rating, waiting_time_mins, billing_clarity_rating, overall_satisfaction, would_recommend, feedback_comment"
+sunrise_resource_utilisation.csv,400,14,0,0,0,"record_id, hospital, department, date, total_beds, occupied_beds, icu_beds_total, icu_beds_occupied, surgeries_scheduled, surgeries_completed, doctor_attendance_pct, nurse_attendance_pct, avg_patient_wait_mins, readmission_count"
