@@ -1,0 +1,25 @@
+DATASET: da_healthcare_appointments.csv
+Rows: 2000
+Columns: 15
+Missing cells: 0
+Duplicate rows: 0
+Duplicate IDs: 0
+No-show records: 324
+
+DATASET: sunrise_patient_satisfaction.csv
+Rows: 600
+Columns: 13
+Missing cells: 163
+Duplicate rows: 0
+Duplicate IDs: 0
+Missing in feedback_comment: 163
+
+DATASET: sunrise_resource_utilisation.csv
+Rows: 400
+Columns: 14
+Missing cells: 0
+Duplicate rows: 0
+Duplicate IDs: 0
+WARNING - occupied_beds exceeds total_beds: 175 records
+WARNING - icu_beds_occupied exceeds icu_beds_total: 175 records
+WARNING - surgeries_completed exceeds surgeries_scheduled: 182 records
